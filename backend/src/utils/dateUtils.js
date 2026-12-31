@@ -12,7 +12,7 @@ export const getLocalDateString = (date = new Date()) => {
 export const calculateDurationMinutes = (checkInTime, checkOutTime) => {
   const diffMs = new Date(checkOutTime).getTime() - new Date(checkInTime).getTime();
   if (diffMs <= 0) return 0;
-  return Math.round(diffMs / (1000 * 60));
+  return Math.max(1, Math.round(diffMs / (1000 * 60)));
 };
 
 export const formatMinutesToHours = (totalMinutes) => {
