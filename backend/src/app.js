@@ -3,6 +3,7 @@ import cors from "cors";
 import helmet from "helmet";
 import cookieParser from "cookie-parser";
 import authRoutes from "./routes/authRoutes.js";
+import employeeRoutes from "./routes/employeeRoutes.js";
 
 const app = express();
 
@@ -28,7 +29,7 @@ app.get("/api/health", (req, res) => {
 
 // API Routes
 app.use("/api/auth", authRoutes);
-// app.use("/api/employees", employeeRoutes);
+app.use("/api/employees", employeeRoutes);
 // app.use("/api/attendance", attendanceRoutes);
 
 // 404 Handler
