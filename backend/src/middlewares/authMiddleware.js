@@ -52,3 +52,16 @@ export const authorize = (...allowedRoles) => {
     next();
   };
 };
+
+export const requirePasswordChanged = (req, res, next) => {
+  if (req.user && req.user.mustChangePassword) {
+    return next(
+      new AppError(
+        "You must change your temporary password before accessing this resource.",
+        403,
+        "PASSWORD_CHANGE_REQUIRED"
+      )
+    );
+  }
+  next();
+};

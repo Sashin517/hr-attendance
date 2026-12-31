@@ -31,7 +31,7 @@ app.use("/api/auth", authRoutes);
 // app.use("/api/employees", employeeRoutes);
 // app.use("/api/attendance", attendanceRoutes);
 
-// 404 Handler (නැති route එකකට request ආවොත්)
+// 404 Handler
 app.use((req, res) => {
   res.status(404).json({
     success: false,
@@ -47,6 +47,7 @@ app.use((err, req, res, next) => {
   res.status(statusCode).json({
     success: false,
     message,
+    ...(err.code && { code: err.code }),
     ...(process.env.NODE_ENV === "development" && { stack: err.stack }),
   });
 });
